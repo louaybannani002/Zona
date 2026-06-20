@@ -1,0 +1,24 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+*.iml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Secrets / local env
+.env
+*.keystore
+*.jks
+android/key.properties
+ios/Runner/GoogleService-Info.plist
+android/app/google-services.json
+
+# OS
+.DS_Store

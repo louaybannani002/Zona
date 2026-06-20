@@ -29,9 +29,18 @@ See **[docs/SAFETY_MODEL.md](docs/SAFETY_MODEL.md)** for the full safety design.
 | Path | What |
 |------|------|
 | `docs/SAFETY_MODEL.md` | The privacy/safety rules (source of truth) |
+| `docs/SETUP.md`        | How to run the app locally |
 | `supabase/schema.sql`  | Database schema + Row-Level Security that enforces the rules |
+| `lib/`                 | The Flutter app (config, models, services, screens) |
+
+## Getting started
+
+See **[docs/SETUP.md](docs/SETUP.md)** to create the Supabase project and run
+the app.
 
 ## Status
 
-Pre-development. Safety model and database schema defined; Flutter app not yet
-scaffolded.
+Working v1 skeleton: Google sign-in, profile setup, photo-only discovery,
+requests, the consent-based reveal (name / socials / green-card chat), and
+real-time chat — all wired to the Supabase schema. Native config (location
+permissions, Google OAuth redirects) still needs filling in per `docs/SETUP.md`.

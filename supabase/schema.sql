@@ -260,6 +260,18 @@ create policy messages_party_send on messages
   );
 
 -- ============================================================================
+-- Save the caller's current GPS position (PostGIS point = POINT(lon lat)).
+-- ============================================================================
+create or replace function set_my_location(lon double precision, lat double precision)
+returns void
+language sql security definer as $$
+  update profiles
+     set location = st_setsrid(st_makepoint(lon, lat), 4326)::geography,
+         last_active = now()
+   where id = auth.uid();
+$$;
+
+-- ============================================================================
 -- Discovery: photo-only, anonymous, within radius, excluding self + blocks.
 -- Returns NO name and NO socials. Call via RPC so distance can be computed.
 -- ============================================================================
